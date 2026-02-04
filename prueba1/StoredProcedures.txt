@@ -1,0 +1,26 @@
+CREATE PROCEDURE sp_CreateInvoice
+    @ClientName NVARCHAR(100),
+    @Amount DECIMAL(18,2),
+    @IssueDate DATETIME
+AS
+BEGIN
+    INSERT INTO Invoices (ClientName, Amount, IssueDate)
+    VALUES (@ClientName, @Amount, @IssueDate)
+
+END
+
+CREATE PROCEDURE sp_SearchInvoicesByClient
+    @ClientName NVARCHAR(100)
+AS
+BEGIN
+    SELECT * FROM Invoices
+    WHERE ClientName LIKE '%' + @ClientName + '%'
+END
+
+
+CREATE PROCEDURE sp_GetInvoiceById
+    @Id INT
+AS
+BEGIN
+    SELECT * FROM Invoices WHERE Id = @Id
+END
